@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rati-Kamdev Vishisht Archan Anushthan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../js/puja-detail.js" defer></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body>
+<!-- STEP INDICATOR -->
+<div class="step-indicator">
+  <div class="step active">1️⃣ Choose Participation</div>
+  <div class="step">2️⃣ Add Samagri</div>
+  <div class="step">3️⃣ Payment</div>
+</div>
+
+  <section class="puja-wrapper">
+
+    <!-- LEFT -->
+    <div class="puja-left">
+      <img src="../images/rati-kamdev11.jpg" class="puja-hero" />
+  
+      <h1>Rati-Kamdev Vishisht Archan Anushthan</h1>
+      <p class="intro">
+        This is essential for the smooth functioning of worldly life.  It ensures that a person first finds a suitable life partner and that their married life thereafter remains filled with love, devotion, joy and freshness.
+Location – Tirthraj Prayagraj
+Date - February 23, 2026
+
+A sacred and special worship ceremony conducted by learned Vedic Brahmins on the holy land of Tirthraj Prayagraj.
+Organized by - Sanatan Jyotish
+
+      </p>
+  
+      <h3>Benefits of Puja</h3>
+      <ul class="benefits">
+        <li>❤️ Strengthens love & attraction</li>
+        <li>🙏 Removes relationship obstacles</li>
+        <li>🌸 Brings harmony in married life</li>
+        <li>🔱 Performed with Vedic rituals</li>
+      </ul>
+    </div>
+  
+    <!-- RIGHT -->
+    <div class="puja-right">
+  <!-- PARTICIPATION TYPE -->
+      <h3>Choose Participation</h3>
+      <div class="option-grid">
+        <label class="option-card">
+          <input type="radio" name="participation" value="1" checked>
+          Personal – ₹1
+          During the Sankalp, the Acharya will mention your name and gotra.
+Full pooja and offering Video will be shared on your WhatsApp.
+You can choose Blessing Prasad Box delivered to your home.
+Additional activities - Offering of prasad, fruits, flower bouquets or cloths etc. to Rati-Kamdev in your name.
+
+        </label>
+  
+        <label class="option-card">
+          <input type="radio" name="participation" value="2">
+          Couple / Family – ₹2
+          During the Sankalp, the Acharya will mention the names and gotras of couple.
+Full pooja and offering Video will be shared on your WhatsApp.
+You can choose Blessing Prasad Box delivered to your home.
+Additional activities - Offering of prasad, fruits, flower bouquets or cloths etc. to Rati-Kamdev in your name.
+
+        </label>
+      </div>
+  
+      <h3>Add Puja Samagri</h3>
+  
+      <div class="samagri-grid">
+  
+        <div class="samagri-card" data-price="1">
+          <img src="../images/prasad.jpg">
+          <div class="samagri-info">
+            <span>Blessing Prasad Box</span>
+            <strong>₹1</strong>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+        
+  
+        <div class="samagri-card" data-price="1">
+          <img src="../images/saffron.jpg">
+          <div class="samagri-info">
+            <span>Saffron</span>
+            <strong>₹1</strong>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+        
+        <div class="samagri-card" data-price="2">
+          <img src="../images/kumkum.jpg">
+          <div class="samagri-info">
+            <span>Kumkum</span>
+            <strong>₹2</strong>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+        
+        <div class="samagri-card" data-price="3">
+          <img src="../images/sandalwood.jpg">
+          <div class="samagri-info">
+            <span>sandalwood</span>
+            <strong>₹3</strong>
+            <button class="add-btn">+ Add</button>
+          </div>
+        </div>
+        
+        <h3>Participant Details</h3>
+        <P><input type="text" placeholder="Full Name" required></P>
+        <P><input type="text" placeholder="Gotra"></P>
+        <P><input type="text" placeholder="WhatsApp Number" required></P>
+      </div>
+      <div class="summary">
+        Total Amount: ₹<span id="total">501</span>
+      </div>
+  <!-- PAYMENT -->
+      <button class="btn btn-primary payment-btn" onclick="proceedPayment()">
+        Proceed to Payment
+      </button>
+      <p style="font-size:12px;color:#555;margin-top:10px">
+        By proceeding, you agree that puja services are spiritual in nature
+        and payment is non-refundable once puja is scheduled.
+        </p>
+  
+    </div>
+</section>
+<!-- STICKY PRICE BAR -->
+<div class="sticky-bar">
+  <div class="sticky-left">
+    <span>Total Payable</span>
+    <strong>₹<span id="sticky-total">501</span></strong>
+  </div>
+  <button class="btn btn-primary sticky-pay" onclick="proceedPayment()">
+    Proceed to Payment
+  </button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Puja Booking | Sanatan Jyotish</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for puja booking page */
+        .page-title {
+            text-align: center;
+            color: var(--primary);
+            margin: 40px 0 10px;
+            font-size: 42px;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        .puja-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+        
+        .puja-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .puja-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .puja-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .puja-content {
+            padding: 25px;
+        }
+        
+        .puja-content h2 {
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .puja-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff5722;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .btn {
+            display: block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(179,59,44,0.3);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* Timer Styles */
+        .timer-container {
+            background: linear-gradient(135deg, #fff3e0, #ffe9d4);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ffd700;
+        }
+        
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .timer-block {
+            text-align: center;
+        }
+        
+        .timer-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: monospace;
+        }
+        
+        .timer-label {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .timer-display {
+                gap: 10px;
+            }
+            
+            .timer-number {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER - SAME AS ALL PAGES -->
+<header class="main-header">
+    <div class="logo">
+        <img src="https://res.cloudinary.com/dcokffi1c/image/upload/v1770978783/logo_zuumiy.png" alt="Sanatan Jyotish" onerror="this.style.display='none'; this.parentElement.innerHTML+='<span class=logo-text>Sanatan Jyotish</span>'">
+        <span class="logo-text">Sanatan Jyotish</span>
+    </div>
+    <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="puja-booking.html" class="active">Online Puja</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+    <a href="https://wa.me/917309230575" class="header-cta">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+</header>
+
+<!-- PAGE TITLE -->
+<h1 class="page-title">🕉️ Online Puja Booking</h1>
+<p class="page-subtitle">Perform authentic Vedic rituals from anywhere in the world</p>
+
+<!-- PUJA GRID -->
+<div id="puja-grid" class="puja-grid"></div>
+
+<!-- FOOTER - EXACT SAME AS ALL OTHER PAGES -->
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>Sanatan Jyotish</h3>
+            <p>Authentic Vedic Astrology, Puja & Spiritual Guidance based on Sanatan Dharma. Serving devotees since 2010.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About Us</a>
+            <a href="puja-booking.html">Online Puja</a>
+            <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Prayagraj, Uttar Pradesh, India</p>
+            <p><i class="fas fa-envelope"></i> sanatanjyotishlive@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 7309230575</p>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="https://wa.me/917309230575" class="footer-whatsapp">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Sanatan Jyotish. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- PUJA DATA -->
+<script src="puja-data.js"></script>
+
+<script>
+// ===== COUNTDOWN TIMER FUNCTION =====
+function startTimer(elementId, targetDate) {
+    const timerElement = document.getElementById(elementId);
+    if (!timerElement) return;
+    
+    function update() {
+        const now = new Date().getTime();
+        const target = new Date(targetDate).getTime();
+        const distance = target - now;
+        
+        if (distance < 0) {
+            timerElement.innerHTML = `
+                <div style="background:#4CAF50; color:white; padding:10px; border-radius:8px; text-align:center;">
+                    <i class="fas fa-bell"></i> Puja Started! Join Now
+                </div>
+            `;
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        timerElement.innerHTML = `
+            <div class="timer-display">
+                <div class="timer-block">
+                    <div class="timer-number">${String(days).padStart(2, '0')}</div>
+                    <div class="timer-label">Days</div>
+                </div>
+                <div class="timer-block">
+                    <div class="timer-number">${String(hours).padStart(2, '0')}</div>
+                    <div class="timer-label">Hours</div>
+                </div>
+                <div class="timer-block">
+                    <div class="timer-number">${String(minutes).padStart(2, '0')}</div>
+                    <div class="timer-label">Mins</div>
+                </div>
+                <div class="timer-block">
+                    <div class="timer-number">${String(seconds).padStart(2, '0')}</div>
+                    <div class="timer-label">Secs</div>
+                </div>
+            </div>
+        `;
+    }
+    
+    update();
+    setInterval(update, 1000);
+}
+
+// ===== DISPLAY PUJAS =====
+document.addEventListener('DOMContentLoaded', function() {
+    const grid = document.getElementById('puja-grid');
+    
+    if (!grid) return;
+    
+    if (typeof PUJAS === 'undefined') {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Loading pujas...</p>';
+        return;
+    }
+    
+    grid.innerHTML = '';
+    
+    Object.keys(PUJAS).forEach(key => {
+        const p = PUJAS[key];
+        const timerId = `timer-${key}`;
+        
+        const card = document.createElement('div');
+        card.className = 'puja-card';
+        
+        card.innerHTML = `
+            <div class="live-badge">📅 UPCOMING</div>
+            <img src="${p.image}" alt="${p.name}">
+            <div class="puja-content">
+                <h2>${p.name}</h2>
+                <p>${p.description.substring(0, 120)}...</p>
+                <div id="${timerId}" class="timer-container">
+                    <div class="timer-display">
+                        <div class="timer-block"><div class="timer-number">00</div><div class="timer-label">Days</div></div>
+                        <div class="timer-block"><div class="timer-number">00</div><div class="timer-label">Hours</div></div>
+                        <div class="timer-block"><div class="timer-number">00</div><div class="timer-label">Mins</div></div>
+                        <div class="timer-block"><div class="timer-number">00</div><div class="timer-label">Secs</div></div>
+                    </div>
+                </div>
+                <a href="puja-template.html?puja=${key}" class="btn">
+                    <i class="fas fa-calendar-alt"></i> Book This Puja
+                </a>
+            </div>
+        `;
+        
+        grid.appendChild(card);
+        
+        // Start timer for this card
+        startTimer(timerId, p.date);
+    });
+});
+</script>
+
+</body>
+</html>

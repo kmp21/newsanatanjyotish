@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Puja Booking | Sanatan Jyotish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Additional styles for puja cards */
+    .puja-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    
+    .puja-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    
+    .puja-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .puja-content {
+      padding: 20px;
+    }
+    
+    .puja-content h2 {
+      color: #9B1C1C;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+    
+    .puja-content p {
+      color: #666;
+      margin-bottom: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #9B1C1C, #E67E22);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(155, 28, 28, 0.3);
+    }
+    
+    .puja-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    /* Timer styles */
+    .countdown-timer {
+      background: linear-gradient(135deg, #9B1C1C, #E67E22);
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+    }
+    
+    .live-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #FF5722;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <section class="puja-grid"></section>
+
+  <!-- Load puja data -->
+  <script src="puja/puja-data.js"></script>
+
+  <!-- Load timer widget -->
+  <script src="js/timer-widget.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const grid = document.querySelector(".puja-grid");
+    
+    if (!grid || typeof PUJAS === "undefined") {
+      console.error("PUJAS not loaded or grid not found");
+      grid.innerHTML = '<p style="text-align:center; padding:50px; color:#666;">Loading pujas...</p>';
+      return;
+    }
+    
+    // Clear any existing content
+    grid.innerHTML = "";
+    
+    Object.keys(PUJAS).forEach(key => {
+      const p = PUJAS[key];
+      
+      const card = document.createElement("div");
+      card.className = "puja-card";
+      card.style.position = "relative";
+      
+      const timerId = `timer-${key}`;
+      
+      card.innerHTML = `
+        <div class="live-badge">UPCOMING</div>
+        <img src="${p.image}" alt="${p.name}" 
+             loading="lazy"
+             onerror="this.src='https://via.placeholder.com/300x220/FFCC80/5D4037?text=${encodeURIComponent(p.name.substring(0,15))}'">
+        <div class="puja-content">
+          <h2>${p.name}</h2>
+          <p>${p.description.length > 100 ? p.description.substring(0, 100) + '...' : p.description}</p>
+          
+          <div class="countdown-timer" id="${timerId}">
+            <div style="display:flex; justify-content:center; gap:8px; font-size:14px;">
+              <div><span style="font-size:18px;">00</span><br><span style="font-size:10px;">Days</span></div>
+              <div><span style="font-size:18px;">00</span><br><span style="font-size:10px;">Hours</span></div>
+              <div><span style="font-size:18px;">00</span><br><span style="font-size:10px;">Mins</span></div>
+              <div><span style="font-size:18px;">00</span><br><span style="font-size:10px;">Secs</span></div>
+            </div>
+          </div>
+          
+          <a href="${p.bookingUrl}" class="btn">
+            <i class="fas fa-calendar-alt"></i> Book Now
+          </a>
+        </div>
+      `;
+      
+      grid.appendChild(card);
+    });
+    
+    console.log(`✅ Loaded ${Object.keys(PUJAS).length} pujas`);
+  });
+  </script>
+
+  <div id="footer"></div>
+  
+  <!-- Load main scripts -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You | Sanatan Jyotish</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: #f9f9f9;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .thank-you-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .success-icon {
+      font-size: 80px;
+      color: #4CAF50;
+      margin-bottom: 20px;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="header"></div>
+  
+  <div class="thank-you-box">
+    <div class="success-icon">✓</div>
+    <h1 style="color:#9B1C1C;">Payment Successful!</h1>
+    <p style="font-size:18px; margin:20px 0;">Thank you for your puja booking.</p>
+    
+    <div id="booking-details" style="background:#f8f9fa; padding:20px; border-radius:10px; margin:20px 0; text-align:left;">
+      <p><strong>Booking Details:</strong></p>
+      <!-- Details will be filled by JavaScript -->
+    </div>
+    
+    <p><i class="fas fa-info-circle"></i> You will receive confirmation on WhatsApp within 24 hours.</p>
+    
+    <a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank">
+      <i class="fab fa-whatsapp"></i> Message us on WhatsApp
+    </a>
+    
+    <div style="margin-top:30px;">
+      <a href="../index.html" style="color:#9B1C1C; text-decoration:none;">
+        <i class="fas fa-home"></i> Return to Home
+      </a>
+    </div>
+  </div>
+  
+  <script>
+    // Show booking details from localStorage
+    const booking = JSON.parse(localStorage.getItem("lastBooking") || "{}");
+    const detailsDiv = document.getElementById("booking-details");
+    
+    if (booking.name) {
+      detailsDiv.innerHTML += `
+        <p><strong>Name:</strong> ${booking.name}</p>
+        <p><strong>Puja:</strong> ${booking.puja}</p>
+        <p><strong>Amount Paid:</strong> ₹${booking.amount}</p>
+        <p><strong>Payment ID:</strong> ${booking.paymentId}</p>
+        <p><strong>Date:</strong> ${booking.date}</p>
+      `;
+    }
+    
+    // Clear localStorage after showing
+    setTimeout(() => {
+      localStorage.removeItem("lastBooking");
+    }, 5000);
+  </script>
+  
+  <script src="../js/script.js"></script>
+</body>
+</html>

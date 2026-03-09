@@ -1,0 +1,1979 @@
+/* ====== SPIRITUAL PREMIUM THEME ====== */
+:root {
+  --bg-main: #FFF8F0;
+  --primary: #9B1C1C;      /* Deep spiritual red */
+  --secondary: #E67E22;    /* Saffron */
+  --gold: #D4AF37;
+  --text-dark: #2C2C2C;
+  --text-light: #666;
+  --card-bg: #ffffff;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+      background: var(--bg-main);
+      color: var(--text-dark);
+      font-family: "Poppins", Arial, sans-serif;
+    
+  }
+  
+  /* HEADER */
+  header {
+    background: linear-gradient(90deg, #9B1C1C, #E67E22);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .logo img {
+    height: 75px;
+  }
+  
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+  }
+  
+  ul li a {
+    color: #FFF8F0;
+    font-weight: bold;
+    padding: 0.5rem;
+    border-radius: 4px;
+  }
+  
+  ul li a:hover,
+  ul li a.active {
+    background: #FFF8F0;
+    color: #9B1C1C;
+  }
+  
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background:
+      linear-gradient(rgba(255,248,240,0.95), rgba(255,248,240,0.95)),
+      url("images/Temple-bg.png") center/cover no-repeat;
+  }
+  
+  .hero h1 {
+    font-size: 2.8rem;
+    color: #9B1C1C;
+    margin-bottom: 1rem;
+  }
+  
+  .hero p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 1.2rem;
+  }
+  
+  /* BUTTONS */
+  .btn, .cta-btn {
+    background: #9B1C1C;
+    color: #FFF8F0;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin: 0.5rem;
+    transition: 0.3s;
+  }
+  
+  .btn:hover, .cta-btn:hover {
+    background: #D4AF37;
+    color: #2C2C2C;
+  }
+  
+  .whatsapp-btn {
+    background: #25D366;
+  }
+  
+  /* TRUST STRIP */
+  .trust-strip {
+    background: #ffffff;
+    border-left: 6px solid #D4AF37;
+    padding: 1.5rem;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .trust-strip div {
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  /* SERVICES */
+  .services {
+    padding: 3rem 1rem;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  .services h2 {
+    text-align: center;
+    color: #9B1C1C;
+    margin-bottom: 2rem;
+  }
+  
+  .card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* FOOTER */
+  footer {
+    background: #D4AF37;
+    text-align: center;
+    padding: 1rem;
+    color: #2C2C2C;
+    margin-top: 3rem;
+  }
+  
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .hero h1 {
+      font-size: 2rem;
+    }
+  }
+  /* ===== PUJA POSTCARD UI ===== */
+
+.page-title {
+  text-align: center;
+  margin: 2rem 0;
+  color: #9B1C1C;
+}
+
+.puja-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.puja-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  transition: all 0.35s ease;
+  position: relative;
+}
+
+.puja-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+}
+
+.puja-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.puja-card:hover::after {
+  border-color: var(--gold);
+}
+.puja-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.puja-content {
+  padding: 1.5rem;
+}
+
+.puja-content h2 {
+  color: #9B1C1C;
+  margin-bottom: 0.5rem;
+}
+
+.puja-content p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.puja-content ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.puja-content ul li {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  transform: scale(1.05);
+}
+
+.btn.disabled {
+  background: #ccc;
+  pointer-events: none;
+}
+/* ===== PUJA DETAIL PAGE ===== */
+
+.puja-detail {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.puja-detail h1 {
+  color: var(--primary);
+  text-align: center;
+}
+
+.puja-detail h2 {
+  color: var(--secondary);
+  margin-top: 2rem;
+}
+
+.puja-banner {
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+/* Participation cards */
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  background: #fff;
+  font-weight: 600;
+}
+
+.option-card input {
+  accent-color: #d35400;
+}
+
+.option-card:hover {
+  border-color: #d35400;
+}
+
+.option-grid {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.option-card {
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.option-card:hover {
+  border-color: var(--secondary);
+  background: #fffaf2;
+}
+
+
+.option-card input {
+  margin-right: 0.5rem;
+}
+
+.samagri-list label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.summary {
+  background: #fff7e6;
+  border-left: 6px solid var(--gold);
+  padding: 1rem 1.5rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-top: 2rem;
+}
+
+.payment-btn {
+  width: 100%;
+  font-size: 1.1rem;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.puja-card {
+  animation: fadeUp 0.6s ease both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-radius: 50px;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  transform: scale(1.05);
+}
+/* ===== PUJA DETAIL PREMIUM UI ===== */
+
+.puja-wrapper {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.puja-hero {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+}
+
+.benefits li {
+  margin-bottom: 0.5rem;
+}
+
+.puja-right {
+  background: #fff;
+  padding: 1.8rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 20px;
+}
+
+.samagri-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.samagri-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.samagri-card img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.samagri-card:hover {
+  border-color: var(--secondary);
+  background: #fffaf2;
+}
+
+.samagri-card input {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .puja-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+.puja-right input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.samgri-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-btn {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: #f04e23;
+  color: #fff;
+  font-size: 13px;
+}
+
+.samgri-card.active {
+  border: 2px solid #f04e23;
+  background: #fff4ef;
+}
+
+.samgri-card.active .add-btn {
+  background: #2e7d32;
+}
+
+.samgri-card.active .add-btn::before {
+  content: "✓ ";
+}
+/* ===== STICKY PRICE BAR ===== */
+
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 2px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+  z-index: 999;
+}
+
+.sticky-left span {
+  font-size: 13px;
+  color: #666;
+}
+
+.sticky-left strong {
+  font-size: 20px;
+  color: var(--primary);
+}
+
+.sticky-pay {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+/* Avoid content hidden behind bar */
+body {
+  padding-bottom: 80px;
+}
+/* ===== STEP INDICATOR ===== */
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+.step {
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 14px;
+  background: #eee;
+  color: #666;
+  font-weight: 600;
+}
+.step.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+}
+/* Hide sticky bar on desktop */
+@media (min-width: 768px) {
+  .sticky-bar {
+    display: none;
+  }
+}
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  background: linear-gradient(to right, #fff7ef, #fff);
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.hero-left h1 {
+  font-size: 42px;
+  color: #8b1c1c;
+  margin-bottom: 15px;
+}
+
+.hero-left p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.hero-buttons .btn {
+  margin-right: 15px;
+}
+
+.hero-right img {
+  max-width: 420px;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.15));
+}
+.kundli-section {
+  text-align: center;
+  padding: 70px 10%;
+  background: #fffdf8;
+}
+
+.kundli-grid {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.kundli-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.kundli-card.highlight {
+  border: 2px solid #d4af37;
+  transform: scale(1.05);
+}
+
+.kundli-card h3 {
+  color: #8b1c1c;
+  margin-bottom: 15px;
+}
+
+.kundli-card ul {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.services {
+  padding: 70px 10%;
+  background: #fff;
+  text-align: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.service-card {
+  padding: 30px;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #fff, #fff7ef);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.service-card span {
+  font-size: 40px;
+}
+.trust-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 30px 10%;
+  background: #fff7ef;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .kundli-grid {
+    flex-direction: column;
+  }
+}
+/* =========================
+   MOBILE PERFECT POLISH
+========================= */
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  section {
+    padding: 40px 15px;
+  }
+}
+@media (max-width: 768px) {
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 768px) {
+
+  .service-grid,
+  .kundli-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card,
+  .kundli-card {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 768px) {
+
+  .trust-bar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+@media (max-width: 768px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 15px;
+  z-index: 999;
+}
+
+.whatsapp-float img {
+  width: 55px;
+}
+/* =========================
+   PREMIUM HEADER
+========================= */
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, #9b1c1c, #e36b23);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 8%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.logo img {
+  height: 55px;
+}
+
+.nav-links a {
+  color: #fff;
+  margin: 0 12px;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffd700;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.header-cta {
+  background: #fff;
+  color: #9b1c1c;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 768px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .header-cta {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+
+  .logo img {
+    height: 45px;
+  }
+}
+.nav-links a.active {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+/* =========================
+   PREMIUM FOOTER
+========================= */
+
+.premium-footer {
+  background: linear-gradient(90deg, #8b1c1c, #e36b23);
+  color: #fff;
+  padding: 50px 10% 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 30px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  margin-bottom: 15px;
+  color: #ffd700;
+}
+
+.footer-col a {
+  display: block;
+  color: #fff;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+
+.footer-whatsapp {
+  background: #25D366;
+  padding: 10px 15px;
+  border-radius: 25px;
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 15px;
+}
+@media (max-width: 768px) {
+  .premium-footer {
+    text-align: center;
+  }
+}
+.nav-links a.active {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+.lang-btn {
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* =========================
+   HOME – ONLINE PUJA
+========================= */
+
+.home-puja {
+  padding: 70px 10%;
+  background: #fff7ef;
+  text-align: center;
+}
+
+.home-puja h2 {
+  font-size: 32px;
+  color: #8b1c1c;
+}
+
+.section-subtitle {
+  margin-top: 10px;
+  color: #555;
+}
+
+.puja-card-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 25px;
+}
+
+.puja-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.puja-card:hover {
+  transform: translateY(-8px);
+}
+
+.puja-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.puja-card h3 {
+  margin: 15px 0 5px;
+  color: #8b1c1c;
+}
+
+.puja-card p {
+  font-size: 14px;
+  padding: 0 15px;
+  color: #555;
+}
+
+.puja-card .btn {
+  margin: 15px auto 20px;
+}
+/* =========================
+   HOME – KUNDALI & JYOTISH
+========================= */
+
+.home-astro {
+  padding: 70px 10%;
+  background: #fff;
+  text-align: center;
+}
+
+.astro-card-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 25px;
+}
+
+.astro-card {
+  padding: 30px 20px;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #fff, #fff7ef);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.astro-card:hover {
+  transform: translateY(-6px);
+}
+
+.astro-card span {
+  font-size: 42px;
+}
+
+.astro-card h3 {
+  margin: 15px 0 8px;
+  color: #8b1c1c;
+}
+
+.astro-card p {
+  font-size: 14px;
+  color: #555;
+}
+/* Premium hover animation */
+.puja-card,
+.astro-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.puja-card::after,
+.astro-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 rgba(212,175,55,0);
+  transition: box-shadow 0.35s ease;
+}
+
+.puja-card:hover,
+.astro-card:hover {
+  transform: translateY(-10px) scale(1.01);
+}
+
+.puja-card:hover::after,
+.astro-card:hover::after {
+  box-shadow: 0 0 25px rgba(212,175,55,0.35);
+}
+/* Premium hover animation */
+.puja-card,
+.astro-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.puja-card::after,
+.astro-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 rgba(212,175,55,0);
+  transition: box-shadow 0.35s ease;
+}
+
+.puja-card:hover,
+.astro-card:hover {
+  transform: translateY(-10px) scale(1.01);
+}
+
+.puja-card:hover::after,
+.astro-card:hover::after {
+  box-shadow: 0 0 25px rgba(212,175,55,0.35);
+}
+.puja-card img {
+  transition: transform 0.5s ease;
+}
+
+.puja-card:hover img {
+  transform: scale(1.05);
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+  transition: 0.6s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.astro-card span {
+  display: inline-block;
+  animation: pulse 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 768px) {
+  .puja-card:hover,
+  .astro-card:hover {
+    transform: none;
+  }
+}
+/* =========================
+   PUJA COUNTDOWN TIMER
+========================= */
+
+.puja-timer {
+  margin: 12px auto;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8b1c1c;
+  background: #fff3e0;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.puja-card.upcoming {
+  border: 2px solid rgba(139,28,28,0.15);
+}
+/* Add these styles to your existing style.css file (DEEPSEEK) */
+
+/* Puja template styles */
+.option-card {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.option-card:hover {
+  border-color: #9B1C1C;
+}
+
+.option-card input {
+  margin-right: 10px;
+}
+
+.samagri-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.samagri-card.active {
+  border-color: #4CAF50;
+  background-color: #f8fff8;
+}
+
+.add-btn {
+  background: #f04e23;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.samagri-card.active .add-btn {
+  background: #2e7d32;
+}
+
+.total-box {
+  background: #fff8e1;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  text-align: center;
+  border-left: 4px solid #ffd700;
+}
+
+#total-amount {
+  font-size: 28px;
+  color: #9B1C1C;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+/* ===== PUJA BOOKING STYLES ===== */
+.option-card {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.option-card:hover {
+  border-color: #9B1C1C;
+  background: #fff5f5;
+}
+
+.option-card input {
+  margin-right: 15px;
+}
+
+.samagri-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: all 0.3s;
+}
+
+.samagri-card.active {
+  border-color: #4CAF50;
+  background: #f8fff8;
+}
+
+.add-btn {
+  background: #f04e23;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.samagri-card.active .add-btn {
+  background: #2e7d32;
+}
+
+.total-box {
+  background: linear-gradient(135deg, #fff8e1, #ffeaa7);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 25px 0;
+  text-align: center;
+  border: 2px solid #ffd700;
+}
+
+#total-amount {
+  font-size: 32px;
+  color: #9B1C1C;
+  display: block;
+  margin-top: 5px;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #9B1C1C, #E67E22);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.pay-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(155, 28, 28, 0.3);
+}
+/* ===== IMAGE SIZE CUSTOMIZATION ===== */
+/* For Puja Cards */
+.puja-card img {
+  width: 100%;
+  height: 220px; /* Fixed height */
+  object-fit: cover; /* Ensures images don't stretch */
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+/* For Puja Detail Page */
+#puja-image {
+  width: 100%;
+  height: 350px; /* Larger for detail page */
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  margin: 20px 0;
+}
+
+/* On hover effects */
+.puja-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Samagri images */
+.samagri-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 15px;
+}
+
+/* Responsive image sizes */
+@media (max-width: 768px) {
+  .puja-card img {
+    height: 180px;
+  }
+  
+  #puja-image {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .puja-card img {
+    height: 150px;
+  }
+}
+
+/* Image size classes (optional utility classes) */
+.img-small { height: 150px !important; }
+.img-medium { height: 220px !important; }
+.img-large { height: 300px !important; }
+.img-cover { object-fit: cover !important; }
+.img-contain { object-fit: contain !important; }
+.img-round { border-radius: 50% !important; }
+
+/* ===== COUNTDOWN TIMER STYLES ===== */
+.countdown-timer {
+  background: linear-gradient(135deg, #9B1C1C, #E67E22);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+  text-align: center;
+  font-family: monospace;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(155, 28, 28, 0.3);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 4px 15px rgba(155, 28, 28, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(155, 28, 28, 0.6); }
+  100% { box-shadow: 0 4px 15px rgba(155, 28, 28, 0.3); }
+}
+
+.countdown-item {
+  display: inline-block;
+  margin: 0 10px;
+  text-align: center;
+}
+
+.countdown-value {
+  font-size: 28px;
+  background: rgba(255,255,255,0.2);
+  padding: 5px 15px;
+  border-radius: 5px;
+  min-width: 50px;
+  display: inline-block;
+}
+
+.countdown-label {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.timer-expired {
+  background: #4CAF50;
+  animation: none;
+}
+
+.timer-expired .countdown-value {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Live timer indicator */
+.live-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #FF5722;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 10;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Puja card with timer */
+.puja-card.with-timer {
+  position: relative;
+  overflow: hidden;
+}
+
+.puja-card.with-timer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #9B1C1C, #E67E22);
+}
+/* ===== TIMER STYLES ===== */
+.countdown-timer {
+  background: linear-gradient(135deg, #9B1C1C, #E67E22);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(155, 28, 28, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 4px 15px rgba(155, 28, 28, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(155, 28, 28, 0.6); }
+  100% { box-shadow: 0 4px 15px rgba(155, 28, 28, 0.3); }
+}
+
+.countdown-timer > div {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.countdown-timer > div > div {
+  text-align: center;
+  min-width: 50px;
+}
+
+.countdown-timer .timer-value {
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  display: inline-block;
+  min-width: 45px;
+}
+
+.countdown-timer .timer-label {
+  font-size: 12px;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+.timer-expired {
+  background: #4CAF50 !important;
+  animation: none;
+}
+
+.live-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #FF5722;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Image fallback */
+.img-fallback {
+  height: 220px;
+  background: linear-gradient(135deg, #ffcc80, #ff8a65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5d4037;
+  font-weight: bold;
+  border-radius: 10px 10px 0 0;
+  font-size: 18px;
+}
+/* ===== PUJA TEMPLATE STYLES ===== */
+.puja-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.puja-left {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.summary-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 20px;
+}
+
+.summary-box h3 {
+  color: #9B1C1C;
+  margin: 25px 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ffd700;
+}
+
+.summary-box h3:first-child {
+  margin-top: 0;
+}
+
+/* Participation Options */
+.option-card {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.option-card:hover {
+  border-color: #9B1C1C;
+  background: #fff5f5;
+}
+
+.option-card input {
+  margin-right: 15px;
+  accent-color: #9B1C1C;
+}
+
+.option-price {
+  color: #9B1C1C;
+  font-weight: bold;
+  font-size: 18px;
+  display: block;
+  margin-top: 5px;
+}
+
+/* Samagri Options */
+.samagri-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: all 0.3s;
+}
+
+.samagri-card:hover {
+  border-color: #9B1C1C;
+}
+
+.samagri-card.active {
+  border-color: #4CAF50;
+  background: #f8fff8;
+}
+
+.samagri-info h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.samagri-price {
+  margin: 0;
+  color: #9B1C1C;
+  font-weight: bold;
+}
+
+.add-btn {
+  background: #f04e23;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.samagri-card.active .add-btn {
+  background: #2e7d32;
+}
+
+/* Form Inputs */
+.summary-box input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.summary-box input:focus {
+  outline: none;
+  border-color: #9B1C1C;
+  box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.1);
+}
+
+/* Total Box */
+.total-box {
+  background: linear-gradient(135deg, #fff8e1, #ffeaa7);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 25px 0;
+  text-align: center;
+  border: 2px solid #ffd700;
+}
+
+#total-amount {
+  font-size: 32px;
+  color: #9B1C1C;
+  display: block;
+  margin-top: 5px;
+}
+
+/* Payment Button */
+.pay-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #9B1C1C, #E67E22);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.pay-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(155, 28, 28, 0.3);
+}
+
+.pay-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .puja-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .summary-box {
+    position: static;
+  }
+  
+  .puja-grid {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+}
+.extra-content {
+  margin-top: 25px;
+  padding: 15px;
+  background: #fff7e6;
+  border-left: 4px solid #9B1C1C;
+  border-radius: 8px;
+}
+
+.option-desc {
+  font-size: 13px;
+  color: #666;
+}
+/* ===== ADDITIONAL CONTENT STYLES ===== */
+.puja-left {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  max-height: 100vh;
+  scrollbar-width: thin;
+}
+
+/* Custom scrollbar */
+.puja-left::-webkit-scrollbar {
+  width: 6px;
+}
+
+.puja-left::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.puja-left::-webkit-scrollbar-thumb {
+  background: #9B1C1C;
+  border-radius: 10px;
+}
+
+/* Image container */
+.puja-image-container {
+  position: relative;
+  margin: 20px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#puja-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+#puja-image:hover {
+  transform: scale(1.02);
+}
+
+/* Section headings */
+.puja-left h3 {
+  color: #9B1C1C;
+  font-size: 20px;
+  margin: 30px 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #ffd700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.puja-left h3 i {
+  color: #ffd700;
+  font-size: 24px;
+}
+
+/* Benefits list */
+.puja-benefits ul {
+  list-style: none;
+  padding: 0;
+}
+
+.puja-benefits li {
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #fff8e1, #fff3cd);
+  border-left: 5px solid #ffd700;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease;
+}
+
+.puja-benefits li:hover {
+  transform: translateX(5px);
+  background: linear-gradient(135deg, #ffeaa7, #ffeab3);
+}
+
+.puja-benefits li::before {
+  content: "🪔";
+  margin-right: 10px;
+}
+
+/* Procedure section */
+.puja-procedure {
+  background: linear-gradient(135deg, #f9f9f9, #ffffff);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+#procedure-content p {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+#procedure-content p strong {
+  min-width: 120px;
+  color: #9B1C1C;
+}
+
+/* Instructions box */
+.instruction-box {
+  background: #fff3e0;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #E67E22;
+}
+
+.instruction-box p {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.instruction-box p i {
+  color: #E67E22;
+  width: 20px;
+}
+
+/* Priest card */
+.priest-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #f5f5f5, #ffffff);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.priest-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffd700;
+}
+
+.priest-details h4 {
+  color: #9B1C1C;
+  margin-bottom: 5px;
+}
+
+.priest-details p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.priest-details i {
+  color: #ffd700;
+  margin-right: 5px;
+}
+
+/* Testimonials */
+.testimonials {
+  margin: 30px 0;
+}
+
+.testimonial-card {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #eee;
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-size: 60px;
+  color: #ffd700;
+  opacity: 0.3;
+  font-family: Georgia, serif;
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.devotee-name {
+  text-align: right;
+  color: #9B1C1C;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* FAQ Section */
+.puja-faq {
+  background: linear-gradient(135deg, #fff9e6, #fffdf5);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  font-weight: bold;
+  color: #9B1C1C;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-answer {
+  color: #666;
+  margin-left: 25px;
+  padding-left: 15px;
+  border-left: 3px solid #ffd700;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .puja-left {
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .priest-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .priest-card img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  #puja-image {
+    height: 250px;
+  }
+  
+  .puja-left h3 {
+    font-size: 18px;
+  }
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}.extra-desc {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fff8ed;
+  border-left: 4px solid #f4a300;
+  border-radius: 10px;
+  line-height: 1.7;
+  font-size: 15px;
+  color: #444;
+}
+
+.main-desc {
+  font-size: 16px;
+  margin-bottom: 15px;
+}

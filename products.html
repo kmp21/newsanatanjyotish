@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Astrology & Puja Services - Products</title>
+    <meta name="description" content="Shop authentic Puja samagri products: Rudraksha Mala, Yantra, Puja Samagri Kit, and Incense. Ecommerce for spiritual items.">
+    <meta name="keywords" content="puja samagri, rudraksha mala, yantra, incense, dhoop, ecommerce, spiritual products">
+    <meta property="og:title" content="Products - Divine Astrology & Puja Services">
+    <meta property="og:description" content="Buy high-quality Puja samagri for your rituals.">
+    <meta property="og:image" content="images/logo.png">
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Puja Samagri Products",
+        "description": "Authentic spiritual products for Puja ceremonies."
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><img src="images/logo.png" alt="Divine Astrology Logo"></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="puja-booking.html">Puja Booking</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="showCart()">
+                <span id="cart-count">0</span> 🛒
+            </div>
+            <button id="lang-toggle">हिंदी</button>
+        </nav>
+    </header>
+    <main>
+        <section class="products">
+            <h1 id="products-title">Puja Samagri Products</h1>
+            <p id="products-desc">Discover authentic, high-quality items for your spiritual practices and Puja ceremonies.</p>
+            <div class="grid">
+                <div class="card">
+                    <img src="images/rudraksha-mala.jpg" alt="Rudraksha Mala" loading="lazy">
+                    <h3>Rudraksha Mala</h3>
+                    <p>$25</p>
+                    <button onclick="addToCart('Rudraksha Mala', 25)" class="btn">Add to Cart</button>
+                </div>
+                <div class="card">
+                    <img src="images/yantra.jpg" alt="Yantra" loading="lazy">
+                    <h3>Yantra</h3>
+                    <p>$30</p>
+                    <button onclick="addToCart('Yantra', 30)" class="btn">Add to Cart</button>
+                </div>
+                <div class="card">
+                    <img src="images/puja-kit.jpg" alt="Puja Samagri Kit" loading="lazy">
+                    <h3>Puja Samagri Kit</h3>
+                    <p>$50</p>
+                    <button onclick="addToCart('Puja Samagri Kit', 50)" class="btn">Add to Cart</button>
+                </div>
+                <div class="card">
+                    <img src="images/incense.jpg" alt="Incense / Dhoop" loading="lazy">
+                    <h3>Incense / Dhoop</h3>
+                    <p>$10</p>
+                    <button onclick="addToCart('Incense / Dhoop', 10)" class="btn">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+        <div id="cart-modal" class="modal">
+            <div class="modal-content">
+                <span onclick="closeCart()" class="close">&times;</span>
+                <h2>Your Cart</h2>
+                <ul id="cart-items"></ul>
+                <p>Total: $<span id="cart-total">0</span></p>
+                <button onclick="checkout()" class="btn">Checkout via WhatsApp</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2023 Divine Astrology & Puja Services. All rights reserved.</p>
+        <p><strong>Disclaimer:</strong> Products are for spiritual use. Prices may vary. Shipping and handling extra.</p>
+        <a href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%2C%20I%20have%20a%20question%20about%20products." target="_blank">Contact via WhatsApp</a>
+    </footer>
+    <script>
+        // JavaScript for Cart Functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartDisplay();
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            alert(`${name} added to cart!`);
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function showCart() {
+            const modal = document.getElementById('cart-modal');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            cartItems.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - $${item.price} x ${item.quantity} = $${item.price * item.quantity}`;
+                cartItems.appendChild(li);
+                total += item.price * item.quantity;
+            });
+            cartTotal.textContent = total;
+            modal.style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            const cartSummary = cart.map(item => `${item.name} x${item.quantity} - $${item.price * item.quantity}`).join('\n');
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const whatsappMessage = encodeURIComponent(`Product Order:\n${cartSummary}\nTotal: $${total}\nPlease provide shipping details.`);
+            window.open(`https://wa.me/YOUR_WHATSAPP_NUMBER?text=${whatsappMessage}`, '_blank');
+            // Optionally clear cart after checkout
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            closeCart();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cart-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

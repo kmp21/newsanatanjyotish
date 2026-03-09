@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanatan Jyotish | Vedic Astrology & Online Puja Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional homepage styles */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #fff7ef, #fff);
+            gap: 40px;
+        }
+        
+        .hero-content {
+            flex: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .astro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .astro-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .astro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .astro-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .astro-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .trust-strip {
+            background: var(--white);
+            border-left: 6px solid var(--gold);
+            padding: 30px 5%;
+            margin: 40px 5%;
+            border-radius: 0 20px 20px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .trust-item {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* TIMER STYLES FOR HOME PAGE */
+        .home-timer {
+            background: linear-gradient(135deg, #fff3e0, #ffe9d4);
+            color: #b33b2c;
+            padding: 10px 15px;
+            border-radius: 30px;
+            margin: 15px 0;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #ffd700;
+        }
+        
+        .home-timer i {
+            margin-right: 8px;
+            color: #ff8c00;
+        }
+        
+        .card .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            font-size: 14px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER - SAME ON ALL PAGES -->
+<header class="main-header">
+    <div class="logo">
+        <img src="https://res.cloudinary.com/dcokffi1c/image/upload/v1770978783/logo_zuumiy.png" alt="Sanatan Jyotish" onerror="this.style.display='none'; this.parentElement.innerHTML+='<span class=logo-text>Sanatan Jyotish</span>'">
+        <span class="logo-text">Sanatan Jyotish</span>
+    </div>
+    <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="puja/puja-booking.html">Online Puja</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <a href="https://wa.me/917309230575" class="header-cta">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Your Trusted Astrologer in Prayagraj</h1>
+        <p>P. Arvind & Pandit Bhaskar Awasthi - Expert Jyotish in Prayagraj offering authentic Vedic astrology, Kundli making, and spiritual guidance for over 15 years.</p>
+        <div class="hero-buttons">
+            <a href="puja/puja-booking.html" class="btn"><i class="fas fa-om"></i> Book Puja Now</a>
+            <a href="https://wa.me/917309230575" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="https://res.cloudinary.com/dcokffi1c/image/upload/v1770978783/logo_zuumiy.png" alt="Vedic Astrology">
+    </div>
+</div>
+
+<!-- UPCOMING PUJAS -->
+<div class="section">
+    <h2 class="section-title">📅 Upcoming Pujas</h2>
+    <p class="section-subtitle">Book your participation in these sacred Vedic rituals</p>
+    <div id="upcomingPujas" class="card-grid"></div>
+</div>
+
+<!-- ONLINE PUJA SERVICES -->
+<div class="section" style="background: #fff7ef;">
+    <h2 class="section-title">🪔 Online Puja Services</h2>
+    <p class="section-subtitle">Book authentic Vedic pujas performed by experienced Pandit</p>
+    <div id="onlinePujas" class="card-grid"></div>
+</div>
+
+<!-- JYOTISH SERVICES -->
+<div class="section">
+    <h2 class="section-title">✨ Jyotish & Pujan Services</h2>
+    <p class="section-subtitle">Comprehensive astrological services by P. Arvind & Pandit Bhaskar Awasthi</p>
+    <div class="astro-grid">
+        <div class="astro-card">
+            <div class="astro-icon">🕉️</div>
+            <h3>Kundali Creation</h3>
+            <p>Complete Birth Chart Analysis - ₹501<br>Panch Vargiya - ₹2100<br>Shad Vargiya - ₹2700<br>Sapt Vargiya - ₹3100<br>Kundali Milan - ₹21</p>
+        </div>
+        <div class="astro-card">
+            <div class="astro-icon">❤️</div>
+            <h3>Astro Prediction</h3>
+            <p>Life Path Guidance<br>Love Life Predictions<br>Career & Business Forecast<br>Health & Wealth Analysis</p>
+        </div>
+        <div class="astro-card">
+            <div class="astro-icon">🪔</div>
+            <h3>Karmkand Poojan</h3>
+            <p>Dev Poojan<br>Pitra Poojan<br>Jap & Paath<br>Online Poojan</p>
+        </div>
+        <div class="astro-card">
+            <div class="astro-icon">⛰️</div>
+            <h3>Dosha & Remedies</h3>
+            <p>Kaal Sarp Dosh<br>Manglik Dosh<br>Graha Shanti<br>Vastu Remedies</p>
+        </div>
+    </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+    <div class="trust-grid">
+        <div class="trust-item">🙏 15+ Years Experience</div>
+        <div class="trust-item">🕉️ Vedic & Sanatan Methods</div>
+        <div class="trust-item">🌍 India & USA Clients</div>
+        <div class="trust-item">⭐ 5000+ Happy Devotees</div>
+    </div>
+</div>
+
+<!-- FOOTER - MATCHING HEADER COLORS -->
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>Sanatan Jyotish</h3>
+            <p>Authentic Vedic Astrology, Puja & Spiritual Guidance based on Sanatan Dharma. Serving devotees since 2010.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="puja/puja-booking.html">Online Puja</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Prayagraj, Uttar Pradesh, India</p>
+            <p><i class="fas fa-envelope"></i> sanatanjyotishlive@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 7309230575</p>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="https://wa.me/917309230575" class="footer-whatsapp">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Sanatan Jyotish. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="puja/puja-data.js"></script>
+<script>
+// ===== HOME PAGE TIMER FUNCTION =====
+function startHomeTimer(elementId, targetDate) {
+    const timerElement = document.getElementById(elementId);
+    if (!timerElement) return;
+    
+    function updateTimer() {
+        const now = new Date().getTime();
+        const target = new Date(targetDate).getTime();
+        const distance = target - now;
+        
+        if (distance < 0) {
+            timerElement.innerHTML = '<i class="fas fa-bell"></i> Puja Started! Join Now';
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        
+        timerElement.innerHTML = `<i class="fas fa-hourglass-half"></i> Starts in: ${days}d ${hours}h ${minutes}m`;
+    }
+    
+    updateTimer();
+    setInterval(updateTimer, 60000); // Update every minute
+}
+
+// ===== LOAD PUJAS WITH TIMERS =====
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof PUJAS === 'undefined') {
+        console.error('PUJAS not loaded');
+        return;
+    }
+    
+    // Upcoming Pujas (First 3)
+    const upcoming = document.getElementById('upcomingPujas');
+    if (upcoming) {
+        upcoming.innerHTML = '';
+        Object.keys(PUJAS).slice(0,3).forEach(key => {
+            const p = PUJAS[key];
+            const timerId = `home-timer-${key}`;
+            
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${p.image}" alt="${p.name}">
+                <div class="card-content">
+                    <h3>${p.name}</h3>
+                    <p>${p.description.substring(0,120)}...</p>
+                    <div id="${timerId}" class="home-timer">
+                        <i class="fas fa-hourglass-half"></i> Loading timer...
+                    </div>
+                    <a href="puja/puja-template.html?puja=${key}" class="btn">Participate Now</a>
+                </div>
+            `;
+            upcoming.appendChild(card);
+            
+            // Start timer for this card
+            startHomeTimer(timerId, p.date);
+        });
+    }
+    
+    // Online Pujas (All)
+    const online = document.getElementById('onlinePujas');
+    if (online) {
+        online.innerHTML = '';
+        Object.keys(PUJAS).forEach(key => {
+            const p = PUJAS[key];
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${p.image}" alt="${p.name}">
+                <div class="card-content">
+                    <h3>${p.name}</h3>
+                    <p>${p.description.substring(0,120)}...</p>
+                    <a href="puja/puja-template.html?puja=${key}" class="btn">Participate Now</a>
+                </div>
+            `;
+            online.appendChild(card);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

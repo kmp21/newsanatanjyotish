@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Puja Booking | Sanatan Jyotish</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Timer styles for booking page */
+    .puja-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .puja-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(155, 28, 28, 0.15);
+    }
+    
+    .puja-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    
+    .puja-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .puja-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .puja-content h2 {
+      color: #9B1C1C;
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    
+    .puja-content p {
+      color: #666;
+      margin-bottom: 15px;
+      font-size: 14px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    
+    /* Compact Timer Styles */
+    .countdown-timer.compact-timer {
+      background: linear-gradient(135deg, #9B1C1C, #E67E22);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: center;
+    }
+    
+    .compact-timer-display {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    
+    .timer-block {
+      background: rgba(255,255,255,0.2);
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+    
+    .timer-number {
+      font-size: 18px;
+      font-weight: bold;
+      margin-right: 2px;
+    }
+    
+    .timer-expired {
+      background: #4CAF50;
+      padding: 10px;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .live-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #FF5722;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #9B1C1C, #E67E22);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      text-align: center;
+      margin-top: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(155, 28, 28, 0.3);
+    }
+    
+    .btn i {
+      margin-right: 8px;
+    }
+    
+    .puja-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    
+    .short-desc {
+      color: #9B1C1C;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 5px;
+      font-style: italic;
+    }
+    
+    @media (max-width: 768px) {
+      .puja-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <section class="puja-grid"></section>
+
+  <!-- Load puja data -->
+  <script src="puja-data.js"></script>
+
+  <!-- Load timer widget -->
+  <script src="../js/timer-widget.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const grid = document.querySelector(".puja-grid");
+    
+    if (!grid || typeof PUJAS === "undefined") {
+      console.error("PUJAS not loaded or grid not found");
+      if (grid) {
+        grid.innerHTML = '<p style="text-align:center; padding:50px; color:#666; grid-column:1/-1;">Loading pujas...</p>';
+      }
+      return;
+    }
+    
+    // Clear grid
+    grid.innerHTML = "";
+    
+    // Loop through all pujas
+    Object.keys(PUJAS).forEach(key => {
+      const p = PUJAS[key];
+      
+      const card = document.createElement("div");
+      card.className = "puja-card";
+      
+      const timerId = `timer-${key}`;
+      
+      // Handle image error
+      const imagePath = p.image || `../images/${key}.jpg`;
+      
+      card.innerHTML = `
+        <div class="live-badge">📅 UPCOMING</div>
+        <img src="${imagePath}" alt="${p.name}" 
+             loading="lazy"
+             onerror="this.src='https://via.placeholder.com/400x220/FFCC80/5D4037?text=${encodeURIComponent(p.name.substring(0,20))}'">
+        <div class="puja-content">
+          <h2>${p.name}</h2>
+          <div class="short-desc">${p.shortDesc || ''}</div>
+          <p>${p.description.length > 120 ? p.description.substring(0, 120) + '...' : p.description}</p>
+          
+          <!-- COUNTDOWN TIMER -->
+          <div class="countdown-timer compact-timer" id="${timerId}" data-date="${p.date}">
+            <div style="display:flex; justify-content:center; gap:8px;">
+              <div><span style="font-size:20px; font-weight:bold;">00</span><br><span style="font-size:10px;">d</span></div>
+              <div><span style="font-size:20px; font-weight:bold;">00</span><br><span style="font-size:10px;">h</span></div>
+              <div><span style="font-size:20px; font-weight:bold;">00</span><br><span style="font-size:10px;">m</span></div>
+              <div><span style="font-size:20px; font-weight:bold;">00</span><br><span style="font-size:10px;">s</span></div>
+            </div>
+          </div>
+          
+          <a href="${p.bookingUrl}" class="btn">
+            <i class="fas fa-calendar-alt"></i> Book This Puja
+          </a>
+        </div>
+      `;
+      
+      grid.appendChild(card);
+    });
+    
+    console.log(`✅ Loaded ${Object.keys(PUJAS).length} pujas with timers`);
+  });
+  </script>
+
+  <div id="footer"></div>
+  
+  <script src="../js/script.js"></script>
+
+</body>
+</html>

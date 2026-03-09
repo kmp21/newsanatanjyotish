@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puja Details | Sanatan Jyotish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== MODERN CLEAN DESIGN - LIKE BHAKTIMAY ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #faf7f2;
+            color: #2d2d2d;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .main-header {
+            background: linear-gradient(135deg, #b33b2c, #c24d2c);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .header-cta {
+            background: white;
+            color: #b33b2c;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .header-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Main Layout */
+        .puja-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+        }
+
+        /* Left Column - Puja Details */
+        .puja-detail-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .puja-header {
+            position: relative;
+            height: 400px;
+        }
+
+        .puja-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .puja-header-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 30px;
+            color: white;
+        }
+
+        .puja-category {
+            background: #ffd700;
+            color: #b33b2c;
+            padding: 6px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .puja-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .puja-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .puja-meta i {
+            margin-right: 8px;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            background: linear-gradient(135deg, #fff3e0, #ffe9d4);
+            padding: 25px;
+            margin: 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #b33b2c;
+        }
+
+        .timer-label i {
+            margin-right: 10px;
+            color: #ff8c00;
+        }
+
+        .timer-display {
+            display: flex;
+            gap: 20px;
+        }
+
+        .timer-block {
+            text-align: center;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            min-width: 80px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .timer-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #b33b2c;
+            font-family: monospace;
+        }
+
+        .timer-label-small {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* About Puja Section */
+        .about-section {
+            padding: 0 30px 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #b33b2c;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 15px;
+        }
+
+        .section-title i {
+            color: #ff8c00;
+        }
+
+        .about-content {
+            background: #faf7f2;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        /* Temple Info */
+        .temple-card {
+            display: flex;
+            gap: 25px;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .temple-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .temple-info h3 {
+            color: #b33b2c;
+            margin-bottom: 10px;
+        }
+
+        .temple-info p {
+            color: #666;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(179,59,44,0.08);
+            border-color: #ffd700;
+        }
+
+        .benefit-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .benefit-title {
+            font-weight: 700;
+            color: #b33b2c;
+            margin-bottom: 8px;
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -10px;
+            top: 25%;
+            font-size: 24px;
+            color: #ffd700;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #fff3e0, #ffe9d4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: #b33b2c;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Priest Section */
+        .priest-card {
+            display: flex;
+            gap: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 1px solid #f0f0f0;
+        }
+
+        .priest-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffd700;
+        }
+
+        .priest-info h3 {
+            color: #b33b2c;
+            margin-bottom: 5px;
+        }
+
+        .priest-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            color: #666;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: #b33b2c;
+        }
+
+        .testimonial-verified {
+            font-size: 12px;
+            color: #4caf50;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Right Column - Booking Form */
+        .booking-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .booking-header h3 {
+            font-size: 24px;
+            color: #b33b2c;
+            margin-bottom: 5px;
+        }
+
+        .booking-header p {
+            color: #666;
+        }
+
+        /* Participation Cards */
+        .participation-option {
+            border: 2px solid #eee;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .participation-option:hover {
+            border-color: #ffd700;
+            background: #fffaf0;
+        }
+
+        .participation-option.selected {
+            border-color: #b33b2c;
+            background: #fff1f0;
+        }
+
+        .participation-option input {
+            width: 20px;
+            height: 20px;
+            accent-color: #b33b2c;
+        }
+
+        .participation-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .participation-name {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .participation-desc {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .participation-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #b33b2c;
+        }
+
+        /* Samagri Grid */
+        .samagri-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .samagri-item {
+            border: 2px solid #eee;
+            border-radius: 16px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .samagri-item:hover {
+            border-color: #ffd700;
+        }
+
+        .samagri-item.selected {
+            border-color: #4caf50;
+            background: #f0fff0;
+        }
+
+        .samagri-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .samagri-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .samagri-desc {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .samagri-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #b33b2c;
+        }
+
+        .add-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff8c00;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .samagri-item.selected .add-btn {
+            background: #4caf50;
+            content: "✓";
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #b33b2c;
+        }
+
+        /* Total Box */
+        .total-box {
+            background: linear-gradient(135deg, #fff8e1, #fff3cd);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 25px 0;
+            border: 2px solid #ffd700;
+        }
+
+        .total-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .total-amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: #b33b2c;
+            display: block;
+        }
+
+        /* Payment Button */
+        .pay-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #b33b2c, #c24d2c);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pay-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(179,59,44,0.3);
+        }
+
+        .pay-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .secure-badge {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            color: white;
+            padding: 60px 5% 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3,
+        .footer-col h4 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .puja-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .how-it-works {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .step:nth-child(3):after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .timer-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .how-it-works {
+                grid-template-columns: 1fr;
+            }
+            
+            .step:after {
+                display: none;
+            }
+            
+            .samagri-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="logo">
+        <img src="https://res.cloudinary.com/dcokffi1c/image/upload/v1770978783/logo_zuumiy.png" alt="Sanatan Jyotish" onerror="this.style.display='none'; this.parentElement.innerHTML+='<h2>Sanatan Jyotish</h2>'">
+        <span style="font-size:20px; font-weight:600;">Sanatan Jyotish</span>
+    </div>
+    <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="puja-booking.html" class="active">Online Puja</a>
+        <a href="../contact.html">Contact</a>
+    </div>
+    <a href="https://wa.me/917309230575" class="header-cta">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="puja-container">
+    <!-- LEFT COLUMN - PUJA DETAILS -->
+    <div class="puja-detail-card">
+        <!-- PUJA HEADER WITH IMAGE -->
+        <div class="puja-header">
+            <img id="puja-main-image" src="" alt="Puja">
+            <div class="puja-header-overlay">
+                <span class="puja-category" id="puja-category">Vedic Puja</span>
+                <h1 id="puja-title">Shiv Bahupatraarchan Anushthan</h1>
+                <div class="puja-meta">
+                    <span><i class="fas fa-calendar"></i> <span id="puja-date">15 Feb 2026</span></span>
+                    <span><i class="fas fa-clock"></i> <span id="puja-time">08:00 AM</span></span>
+                    <span><i class="fas fa-user"></i> Pandit Ramesh Sharma</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMER SECTION -->
+        <div class="timer-section">
+            <div class="timer-label">
+                <i class="fas fa-hourglass-half"></i>
+                Bookings Closes in
+            </div>
+            <div id="detail-timer" class="timer-display">
+                <div class="timer-block">
+                    <div class="timer-number">00</div>
+                    <div class="timer-label-small">Days</div>
+                </div>
+                <div class="timer-block">
+                    <div class="timer-number">00</div>
+                    <div class="timer-label-small">Hrs</div>
+                </div>
+                <div class="timer-block">
+                    <div class="timer-number">00</div>
+                    <div class="timer-label-small">Min</div>
+                </div>
+                <div class="timer-block">
+                    <div class="timer-number">00</div>
+                    <div class="timer-label-small">Sec</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PUJA SECTION -->
+        <div class="about-section">
+            <h2 class="section-title">
+                <i class="fas fa-om"></i>
+                About Puja
+            </h2>
+            <div id="puja-description" class="about-content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+
+            <!-- TEMPLE INFO -->
+            <div id="temple-info" class="temple-card">
+                <!-- Dynamic temple info -->
+            </div>
+
+            <!-- BENEFITS SECTION -->
+            <h2 class="section-title">
+                <i class="fas fa-star"></i>
+                Benefits of Puja
+            </h2>
+            <div id="benefits-grid" class="benefits-grid"></div>
+
+            <!-- HOW IT WORKS -->
+            <h2 class="section-title">
+                <i class="fas fa-clock"></i>
+                How it Works
+            </h2>
+            <div class="how-it-works">
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="step-title">Select Puja</div>
+                    <div class="step-desc">Choose your preferred puja</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-user-edit"></i></div>
+                    <div class="step-title">Fill Details</div>
+                    <div class="step-desc">Your name, gotra & address</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-fire"></i></div>
+                    <div class="step-title">Puja Performed</div>
+                    <div class="step-desc">At sacred temple by expert pandit</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-video"></i></div>
+                    <div class="step-title">Watch Video</div>
+                    <div class="step-desc">Receive full puja recording</div>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-box"></i></div>
+                    <div class="step-title">Prasad Shipped</div>
+                    <div class="step-desc">Delivered to your doorstep</div>
+                </div>
+            </div>
+
+            <!-- PRIEST SECTION -->
+            <h2 class="section-title">
+                <i class="fas fa-user"></i>
+                About the Priest
+            </h2>
+            <div id="priest-card" class="priest-card"></div>
+
+            <!-- DEVOTEE CORNER -->
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Devotee Corner
+            </h2>
+            <div id="testimonials" class="testimonials"></div>
+        </div>
+    </div>
+
+    <!-- RIGHT COLUMN - BOOKING FORM -->
+    <div class="booking-card">
+        <div class="booking-header">
+            <h3>🪔 Book This Puja</h3>
+            <p>Fill your details to participate</p>
+        </div>
+
+        <!-- PARTICIPATION OPTIONS -->
+        <h4 style="margin-bottom:15px; color:#b33b2c;">Choose Participation</h4>
+        <div id="participation-options"></div>
+
+        <!-- SAMAGRI OPTIONS -->
+        <h4 style="margin:25px 0 15px; color:#b33b2c;">Add Puja Samagri</h4>
+        <div id="samagri-container" class="samagri-grid"></div>
+
+        <!-- PARTICIPANT DETAILS -->
+        <h4 style="margin:25px 0 15px; color:#b33b2c;">Your Details</h4>
+        <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+            <label>Gotra</label>
+            <input type="text" id="gotra" class="form-control" placeholder="Enter your gotra (optional)">
+        </div>
+        <div class="form-group">
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="whatsapp" class="form-control" placeholder="Enter 10-digit WhatsApp number">
+        </div>
+
+        <!-- TOTAL AMOUNT -->
+        <div class="total-box">
+            <span class="total-label">Total Amount</span>
+            <span class="total-amount" id="total-amount">₹0</span>
+        </div>
+
+        <!-- PAYMENT BUTTON -->
+        <button id="pay-btn" class="pay-btn" disabled>
+            <i class="fas fa-lock"></i>
+            Proceed to Pay
+        </button>
+
+        <div class="secure-badge">
+            <span><i class="fas fa-shield-alt"></i> Secure Payment</span>
+            <span><i class="fas fa-video"></i> Video Link</span>
+            <span><i class="fas fa-truck"></i> Free Delivery</span>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<!-- FOOTER - MATCHING HEADER COLORS -->
+<footer class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>Sanatan Jyotish</h3>
+            <p>Authentic Vedic Astrology, Puja & Spiritual Guidance based on Sanatan Dharma. Serving devotees since 2010.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="../index.html">Home</a>
+            <a href="../about.html">About Us</a>
+            <a href="puja-booking.html">Online Puja</a>
+            <a href="../contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Prayagraj, Uttar Pradesh, India</p>
+            <p><i class="fas fa-envelope"></i> sanatanjyotishlive@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 7309230575</p>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="https://wa.me/917309230575" class="footer-whatsapp">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Sanatan Jyotish. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="puja-data.js"></script>
+
+<script>
+// ===== DYNAMIC CONTENT BASED ON PUJA =====
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const pujaKey = urlParams.get('puja');
+    
+    if (!pujaKey || typeof PUJAS === 'undefined' || !PUJAS[pujaKey]) {
+        alert('Puja not found!');
+        return;
+    }
+    
+    const puja = PUJAS[pujaKey];
+    
+    // PUJA DATA MAPPING
+    const pujaDetails = {
+        "Shiv-Bahupatraarchan": {
+            category: "Shiva Puja",
+            date: "15 Feb 2026",
+            time: "08:00 AM",
+            priest: {
+                name: "Pandit Abhay Awasthi",
+                experience: "15+ years",
+                specialty: "Shiva Tantra & Vedic Rituals",
+                temple: "Kashi Vishwanath Temple",
+                image: "https://res.cloudinary.com/dcokffi1c/image/upload/v1770978789/Shivratripujan4_sus5sr.jpg"
+            },
+            temple: {
+                name: "Triveni Sangam TeerathRaj Prayagraj",
+                desc: "Prayagraj, the king of all pilgrimage sites on Earth is considered the supreme pilgrimage destination.  For this reason, all the pilgrimage sites of the world are always present in Prayagraj in their essence. Devotees performing rituals on the sacred land of Prayagraj easily attain the same merit that would be obtained by performing those same rituals separately at all the other pilgrimage sites in the world. The scriptures state that for performing rituals in Prayagraj there is no need to wait for any specific auspicious time or phase, nor for any particular constellation or planetary alignment.  Furthermore, no special initiation or sacrificial rite is required for performing rituals here. Lord Narayana himself in the form of the Twelve Madhavas protects the rituals being performed on the land of Prayagraj. Mother Lalitambika the principal among the 51 Shakti Peethas imbues the rituals performed in Prayagraj with divine power. The Akshaya Vat a symbol of the intactness of the Param Brahm ensures that the merit gained from rituals performed in the supremely sacred Prayagraj is never diminished.",
+                image: "https://res.cloudinary.com/dcokffi1c/image/upload/v1770988700/trivenisangam_t5bjqo.jpg"
+            },
+            benefits: [
+                { icon: "🕉️", title: "Freedom from Trisharap", desc: "Upon performing this sacred ritual, you will surely be freed from all the suffering, diseases, difficulties, and financial problems in your life caused by divine curses, sage's curses, ancestral curses, planetary afflictions, family curses, and snake curses. As a result of Lord Shiva's grace, you will attain a happy, prosperous, worry-free, and joyful life." },
+                { icon: "✨", title: "Removal of Tridosh", desc: "Eliminates Grah, Kul and Sarp dosh" },
+                { icon: "🏠", title: "Happy & Prosperous Life", desc: "Attain peace, prosperity and worry-free living" },
+                { icon: "🔱", title: "Shiva's Blessings", desc: "Receive protection and grace from Lord Shiva" }
+            ],
+            testimonials: [
+                { name: "Rajesh Kumar", location: "Delhi", text: "The puja was conducted perfectly. I felt immense peace and positivity. Pandit ji chanted my gotra clearly.", rating: 5 },
+                { name: "Priya Sharma", location: "Mumbai", text: "Very authentic and professional. Received the prasad on time. Highly recommended!", rating: 5 }
+            ]
+        },
+        "rati-kamdev": {
+            category: "Love & Relationship",
+            date: "23 Feb 2026",
+            time: "06:00 AM",
+            priest: {
+                name: "Pandit Abhay Awasthi",
+                experience: "15+ years",
+                specialty: "Love & Relationship Pujas",
+                temple: "Kamakhya Temple",
+                image: "https://res.cloudinary.com/dcokffi1c/image/upload/v1770978782/rati-kamdev11_ivrifl.jpg"
+            },
+            temple: {
+                name: "Triveni Sangam TeerathRaj Prayagraj",
+                desc: "Ancient Shakti Peetha dedicated to Goddess Kamakhya, known for blessing devotees with love, marriage and fertility.",
+                image: "https://res.cloudinary.com/dcokffi1c/image/upload/v1770988700/trivenisangam_t5bjqo.jpg"
+            },
+            benefits: [
+                { icon: "💖", title: "Attract Love", desc: "Bring love and harmony in relationships" },
+                { icon: "💍", title: "Remove Marriage Obstacles", desc: "Clear hurdles in finding life partner" },
+                { icon: "🤝", title: "Strengthen Bond", desc: "Deepen connection between couples" },
+                { icon: "🔥", title: "Passion & Romance", desc: "Reignite the spark in your relationship" }
+            ],
+            testimonials: [
+                { name: "Amit & Neha", location: "Bangalore", text: "Got married after this puja! Truly blessed. Thank you Sanatan Jyotish.", rating: 5 },
+                { name: "Ritu Singh", location: "Lucknow", text: "My relationship improved so much. Kamdev puja really works!", rating: 5 }
+            ]
+        },
+        "shani-shanti": {
+            category: "Planetary Peace",
+            date: "05 Mar 2026",
+            time: "07:00 AM",
+            priest: {
+                name: "Pandit Abhay Awasthi",
+                experience: "15+ years",
+                specialty: "Navgrah & Shani Shanti",
+                temple: "Shani Shingnapur",
+                image: "../images/priest-shani.jpg"
+            },
+            temple: {
+                name: "Triveni Sangam TeerathRaj Prayagraj",
+                desc: "Famous Shani temple where Lord Shani is believed to remove obstacles and grant relief from Shani dosha.",
+                image: "https://res.cloudinary.com/dcokffi1c/image/upload/v1770988700/trivenisangam_t5bjqo.jpg"
+            },
+            benefits: [
+                { icon: "🪐", title: "Reduce Planetary Obstacles", desc: "Pacify Saturn and other planets" },
+                { icon: "⚖️", title: "Bring Stability", desc: "Achieve balance in career and life" },
+                { icon: "⛰️", title: "Remove Shani Dosha", desc: "Relief from Sade Sati and Dhaiya" },
+                { icon: "🛡️", title: "Protection", desc: "Shield from accidents and delays" }
+            ],
+            testimonials: [
+                { name: "Vikram Mehta", location: "Pune", text: "My career obstacles vanished after this puja. Highly recommended for Shani issues.", rating: 5 },
+                { name: "Sunita Devi", location: "Jaipur", text: "Family disputes reduced significantly. Peace has returned to our home.", rating: 5 }
+            ]
+        }
+    };
+    
+    const details = pujaDetails[pujaKey] || pujaDetails["Shiv-Bahupatraarchan"];
+    
+    // UPDATE PAGE
+    document.title = puja.name + " | Sanatan Jyotish";
+    
+    // MAIN IMAGE
+    const mainImage = document.getElementById('puja-main-image');
+    mainImage.src = puja.image;
+    mainImage.onerror = () => mainImage.src = 'https://images.unsplash.com/photo-1621875272650-1f7a6a2c6d8e?w=600';
+    
+    document.getElementById('puja-category').textContent = details.category;
+    document.getElementById('puja-title').textContent = puja.name;
+    document.getElementById('puja-date').textContent = details.date;
+    document.getElementById('puja-time').textContent = details.time;
+    document.getElementById('puja-description').textContent = puja.description;
+    
+    // TEMPLE INFO
+    const templeDiv = document.getElementById('temple-info');
+    templeDiv.innerHTML = `
+        <img src="${details.temple.image}" alt="Temple" onerror="this.src='https://images.unsplash.com/photo-1566140967404-b8b3932483f5?w=200'">
+        <div class="temple-info">
+            <h3>📍 ${details.temple.name}</h3>
+            <p>${details.temple.desc}</p>
+        </div>
+    `;
+    
+    // BENEFITS
+    const benefitsGrid = document.getElementById('benefits-grid');
+    benefitsGrid.innerHTML = details.benefits.map(b => `
+        <div class="benefit-item">
+            <div class="benefit-icon">${b.icon}</div>
+            <div class="benefit-title">${b.title}</div>
+            <div class="benefit-desc">${b.desc}</div>
+        </div>
+    `).join('');
+    
+    // PRIEST
+    const priestCard = document.getElementById('priest-card');
+    priestCard.innerHTML = `
+        <img src="${details.priest.image}" alt="Priest" class="priest-image" onerror="this.src='https://images.unsplash.com/photo-1621875272650-1f7a6a2c6d8e?w=200'">
+        <div class="priest-info">
+            <h3>${details.priest.name}</h3>
+            <p style="color:#666;">${details.priest.specialty}</p>
+            <div class="priest-meta">
+                <span><i class="fas fa-certificate"></i> ${details.priest.experience}</span>
+                <span><i class="fas fa-temple"></i> ${details.priest.temple}</span>
+            </div>
+        </div>
+    `;
+    
+    // TESTIMONIALS
+    const testimonialDiv = document.getElementById('testimonials');
+    testimonialDiv.innerHTML = details.testimonials.map(t => `
+        <div class="testimonial-card">
+            <div class="testimonial-header">
+                <div class="testimonial-avatar">${t.name.charAt(0)}</div>
+                <div>
+                    <div class="testimonial-name">${t.name}</div>
+                    <div class="testimonial-verified">
+                        <i class="fas fa-check-circle"></i> Verified Devotee
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-text">"${t.text}"</div>
+            <div style="color:#ffd700; margin-top:10px;">${'★'.repeat(t.rating)}</div>
+        </div>
+    `).join('');
+    
+    // PARTICIPATION OPTIONS
+    const partBox = document.getElementById('participation-options');
+    partBox.innerHTML = '';
+    puja.participation.forEach((opt, i) => {
+        partBox.innerHTML += `
+            <div class="participation-option" onclick="selectParticipation(this, ${opt.price})">
+                <input type="radio" name="participation" value="${opt.price}" id="part${i}" ${i===0 ? 'checked' : ''}>
+                <div class="participation-info">
+                    <div class="participation-name">${opt.label}</div>
+                    <div class="participation-desc">${opt.desc}</div>
+                </div>
+                <div class="participation-price">₹${opt.price}</div>
+            </div>
+        `;
+    });
+    
+    // SAMAGRI OPTIONS WITH IMAGES
+    const samagriBox = document.getElementById('samagri-container');
+    samagriBox.innerHTML = '';
+    puja.samagri.forEach((item, i) => {
+        const imageUrl = item.image || '../images/samagri-basic.jpg';
+        samagriBox.innerHTML += `
+            <div class="samagri-item" onclick="toggleSamagri(this, ${item.price})">
+                <img src="${imageUrl}" alt="${item.name}" class="samagri-image" onerror="this.src='https://images.unsplash.com/photo-1603202662744-62292c2b70cb?w=200'">
+                <div class="samagri-name">${item.name}</div>
+                <div class="samagri-desc">${item.desc}</div>
+                <div class="samagri-price">₹${item.price}</div>
+                <div class="add-btn">+</div>
+            </div>
+        `;
+    });
+    
+    // TIMER FUNCTION
+    function startTimer() {
+        const timerElement = document.getElementById('detail-timer');
+        const targetDate = puja.date;
+        
+        function update() {
+            const now = new Date().getTime();
+            const target = new Date(targetDate).getTime();
+            const diff = target - now;
+            
+            if (diff < 0) {
+                timerElement.innerHTML = '<div style="background:#4caf50; padding:12px; border-radius:12px;">Puja Started!</div>';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000*60*60*24));
+            const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+            const secs = Math.floor((diff % (1000*60)) / 1000);
+            
+            timerElement.innerHTML = `
+                <div class="timer-block"><div class="timer-number">${days.toString().padStart(2,'0')}</div><div class="timer-label-small">Days</div></div>
+                <div class="timer-block"><div class="timer-number">${hours.toString().padStart(2,'0')}</div><div class="timer-label-small">Hrs</div></div>
+                <div class="timer-block"><div class="timer-number">${mins.toString().padStart(2,'0')}</div><div class="timer-label-small">Min</div></div>
+                <div class="timer-block"><div class="timer-number">${secs.toString().padStart(2,'0')}</div><div class="timer-label-small">Sec</div></div>
+            `;
+        }
+        
+        update();
+        setInterval(update, 1000);
+    }
+    
+    startTimer();
+});
+
+// GLOBAL FUNCTIONS
+function selectParticipation(element, price) {
+    document.querySelectorAll('.participation-option').forEach(el => el.classList.remove('selected'));
+    element.classList.add('selected');
+    element.querySelector('input').checked = true;
+    updateTotal();
+}
+
+function toggleSamagri(element, price) {
+    element.classList.toggle('selected');
+    const btn = element.querySelector('.add-btn');
+    if (element.classList.contains('selected')) {
+        btn.textContent = '✓';
+        btn.style.background = '#4caf50';
+    } else {
+        btn.textContent = '+';
+        btn.style.background = '#ff8c00';
+    }
+    updateTotal();
+}
+
+function updateTotal() {
+    let total = 0;
+    const selectedParticipation = document.querySelector('input[name="participation"]:checked');
+    if (selectedParticipation) total += parseInt(selectedParticipation.value);
+    
+    document.querySelectorAll('.samagri-item.selected').forEach(item => {
+        const priceText = item.querySelector('.samagri-price').textContent;
+        total += parseInt(priceText.replace('₹', ''));
+    });
+    
+    document.getElementById('total-amount').textContent = '₹' + total;
+    
+    const name = document.getElementById('name').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const payBtn = document.getElementById('pay-btn');
+    
+    if (total > 0 && name && whatsapp.length >= 10) {
+        payBtn.disabled = false;
+        payBtn.innerHTML = '<i class="fas fa-lock"></i> Pay ₹' + total;
+    } else {
+        payBtn.disabled = true;
+        payBtn.innerHTML = '<i class="fas fa-lock"></i> Proceed to Pay';
+    }
+}
+
+// EVENT LISTENERS
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('name').addEventListener('input', updateTotal);
+    document.getElementById('whatsapp').addEventListener('input', updateTotal);
+    
+    document.getElementById('pay-btn').addEventListener('click', function() {
+        if (this.disabled) return;
+        
+        const name = document.getElementById('name').value;
+        const whatsapp = document.getElementById('whatsapp').value;
+        const total = document.getElementById('total-amount').textContent.replace('₹', '');
+        
+        alert(`✅ Booking Confirmed!\n\nName: ${name}\nWhatsApp: ${whatsapp}\nAmount: ${total}\n\nWe will contact you within 24 hours.`);
+    });
+});
+</script>
+
+</body>
+</html>

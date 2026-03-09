@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title id="page-title">Puja Booking</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Form Styles */
+    .puja-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .puja-left {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    #puja-title {
+      color: #9B1C1C;
+      margin-bottom: 20px;
+      font-size: 32px;
+    }
+    
+    #puja-description {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-size: 16px;
+    }
+    
+    #puja-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 3px solid #ffd700;
+    }
+    
+    .summary-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 20px;
+    }
+    
+    .summary-box h3 {
+      color: #9B1C1C;
+      margin: 25px 0 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ffd700;
+    }
+    
+    .summary-box h3:first-child {
+      margin-top: 0;
+    }
+    
+    /* Participation Options */
+    #participation-options {
+      margin-bottom: 20px;
+    }
+    
+    .option-card {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .option-card:hover {
+      border-color: #9B1C1C;
+      background: #fff5f5;
+    }
+    
+    .option-card input {
+      margin-right: 15px;
+      accent-color: #9B1C1C;
+    }
+    
+    .option-card label {
+      flex-grow: 1;
+      cursor: pointer;
+    }
+    
+    .option-price {
+      color: #9B1C1C;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    
+    /* Samagri Options */
+    #samagri-container {
+      margin-bottom: 20px;
+    }
+    
+    .samagri-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: all 0.3s;
+    }
+    
+    .samagri-card:hover {
+      border-color: #9B1C1C;
+    }
+    
+    .samagri-card.active {
+      border-color: #4CAF50;
+      background: #f8fff8;
+    }
+    
+    .samagri-info h4 {
+      margin: 0 0 5px 0;
+      color: #333;
+    }
+    
+    .samagri-info p {
+      margin: 0;
+      color: #9B1C1C;
+      font-weight: bold;
+    }
+    
+    .add-btn {
+      background: #f04e23;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    
+    .samagri-card.active .add-btn {
+      background: #2e7d32;
+    }
+    
+    /* Form Inputs */
+    .summary-box input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+    
+    .summary-box input:focus {
+      outline: none;
+      border-color: #9B1C1C;
+      box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.1);
+    }
+    
+    /* Total Box */
+    .total-box {
+      background: linear-gradient(135deg, #fff8e1, #ffeaa7);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      text-align: center;
+      border: 2px solid #ffd700;
+    }
+    
+    #total-amount {
+      font-size: 32px;
+      color: #9B1C1C;
+      display: block;
+      margin-top: 5px;
+    }
+    
+    /* Payment Button */
+    .pay-btn {
+      width: 100%;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #9B1C1C, #E67E22);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .pay-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(155, 28, 28, 0.3);
+    }
+    
+    .pay-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .puja-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .summary-box {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="header"></div>
+  
+  <section class="puja-wrapper">
+    <!-- LEFT -->
+    <div class="puja-left">
+      <h1 id="puja-title">Loading Puja Details...</h1>
+      <p id="puja-description">Please wait while we load the puja information...</p>
+      <div class="puja-image-container">
+      <img id="puja-image" style="display:none;" />
+    </div>
+    <!-- 1. Puja Benefits Section -->
+    <div class="puja-benefits">
+      <h3><i class="fas fa-star"></i> Puja Benefits</h3>
+      <ul id="benefits-list">
+        <li>Removes obstacles and negative energies</li>
+        <li>Brings peace, prosperity and happiness</li>
+        <li>Strengthens planetary positions</li>
+        <li>Blessings of deities for protection</li>
+      </ul>
+    </div>
+  <!-- 2. Puja Procedure Section -->
+  <div class="puja-procedure">
+    <h3><i class="fas fa-clock"></i> Puja Procedure</h3>
+    <div id="procedure-content">
+      <p><strong>Duration:</strong> <span id="puja-duration">Approx. 2-3 hours</span></p>
+      <p><strong>Materials:</strong> All puja samagri included</p>
+      <p><strong>Priest:</strong> Experienced Vedic pandit</p>
+      <p><strong>Live Streaming:</strong> Available for remote participation</p>
+    </div>
+  </div>
+  <!-- 3. Important Instructions -->
+  <div class="puja-instructions">
+    <h3><i class="fas fa-info-circle"></i> Important Instructions</h3>
+    <div class="instruction-box">
+      <p>📿 Please maintain purity and cleanliness on the day of puja</p>
+      <p>🙏 Take a bath before the puja begins</p>
+      <p>🕉️ Keep your mind calm and focused during the ritual</p>
+      <p>📱 You will receive the live streaming link via WhatsApp</p>
+      <p>⏰ Puja will start exactly at scheduled time</p>
+    </div>
+  </div>
+  <!-- 4. About the Priest -->
+  <div class="priest-info">
+    <h3><i class="fas fa-user"></i> About the Priest</h3>
+    <div class="priest-card">
+      <img src="../images/priest-icon.jpg" alt="Priest" onerror="this.style.display='none'">
+      <div class="priest-details">
+        <h4>Pandit Ramesh Sharma</h4>
+        <p>25+ years of experience | Vedic scholar</p>
+        <p>Specialized in Vedic rituals and mantra chanting</p>
+        <p><i class="fas fa-certificate"></i> Certified by Kashi Vishwanath Temple</p>
+      </div>
+    </div>
+  </div>
+  <!-- 5. Testimonials Section -->
+  <div class="testimonials">
+    <h3><i class="fas fa-quote-right"></i> Devotee Experiences</h3>
+    <div class="testimonial-card">
+      <p>"The puja was conducted perfectly. I felt immense peace and positivity."</p>
+      <p class="devotee-name">- Rajesh Kumar</p>
+    </div>
+    <div class="testimonial-card">
+      <p>"Very authentic and professional. Highly recommended!"</p>
+      <p class="devotee-name">- Priya Sharma</p>
+    </div>
+  </div>
+  <!-- 6. FAQ Section -->
+  <div class="puja-faq">
+    <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+    <div class="faq-item">
+      <p class="faq-question">📌 Can I participate from abroad?</p>
+      <p class="faq-answer">Yes, live streaming is available worldwide.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">📌 Will I get the puja video recording?</p>
+      <p class="faq-answer">Yes, video recording will be shared within 24 hours.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-question">📌 What if I miss the live timing?</p>
+      <p class="faq-answer">You can watch the recording and we'll send you blessed prasad.</p>
+    </div>
+  </div>
+</div>
+    <!-- RIGHT -->
+    <div class="summary-box">
+      <h3>Choose Participation</h3>
+      <div id="participation-options">
+        <div class="loading">Loading options...</div>
+      </div>
+  
+      <h3>Add Puja Samagri (Optional)</h3>
+      <div id="samagri-container">
+        <div class="loading">Loading samagri items...</div>
+      </div>
+  
+      <h3>Participant Details</h3>
+      <input type="text" id="name" placeholder="Full Name *" required>
+      <input type="text" id="gotra" placeholder="Gotra (Optional)">
+      <input type="tel" id="whatsapp" placeholder="WhatsApp Number *" required>
+  
+      <div class="total-box">
+        <strong>Total Amount: ₹<span id="total-amount">0</span></strong>
+        <p style="font-size:12px; color:#666; margin-top:5px;">* Required fields</p>
+      </div>
+  
+      <button id="pay-btn" class="pay-btn" disabled>Proceed to Payment</button>
+      
+      <div style="text-align:center; margin-top:15px; font-size:13px; color:#666;">
+        <i class="fas fa-lock"></i> Secure Payment | <i class="fas fa-shield-alt"></i> 100% Satisfaction
+      </div>
+    </div>
+  </section>
+
+  <!-- Razorpay -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Puja data -->
+  <script src="../puja/puja-data.js"></script>
+
+  <!-- Puja logic - FIXED VERSION -->
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    
+    // Get puja from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const pujaKey = urlParams.get("puja");
+    
+    // Check if puja exists
+    if (!pujaKey || !PUJAS[pujaKey]) {
+      alert("Puja not found!");
+      document.getElementById("puja-title").innerText = "Puja Not Found";
+      return;
+    }
+    
+    const puja = PUJAS[pujaKey];
+    
+    // Update page content
+    document.title = puja.name + " | Sanatan Jyotish";
+    document.getElementById("puja-title").innerText = puja.name;
+    document.getElementById("puja-description").innerText = puja.description;
+    
+    const pujaImage = document.getElementById("puja-image");
+    pujaImage.src = puja.image;
+    pujaImage.alt = puja.name;
+    pujaImage.style.display = "block";
+    
+    // Create participation options
+    const partBox = document.getElementById("participation-options");
+    partBox.innerHTML = "";
+    
+    if (puja.participation && puja.participation.length > 0) {
+      puja.participation.forEach((option, index) => {
+        const div = document.createElement("div");
+        div.className = "option-card";
+        div.innerHTML = `
+          <input type="radio" name="participation" value="${option.price}" 
+                 id="part${index}" ${index === 0 ? "checked" : ""}>
+          <label for="part${index}">
+            <strong>${option.label}</strong>
+          </label>
+          <span class="option-price">₹${option.price}</span>
+        `;
+        partBox.appendChild(div);
+      });
+    } else {
+      partBox.innerHTML = '<p style="color:#666;">No participation options available.</p>';
+    }
+    
+    // Create samagri options
+    const samagriBox = document.getElementById("samagri-container");
+    samagriBox.innerHTML = "";
+    
+    if (puja.samagri && puja.samagri.length > 0) {
+      puja.samagri.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "samagri-card";
+        div.innerHTML = `
+          <div class="samagri-info">
+            <h4>${item.name}</h4>
+            <p>₹${item.price}</p>
+          </div>
+          <button class="add-btn" data-price="${item.price}">+ Add</button>
+        `;
+        samagriBox.appendChild(div);
+      });
+    } else {
+      samagriBox.innerHTML = '<p style="color:#666;">No additional samagri available.</p>';
+    }
+    
+    // Initialize total amount
+    let total = puja.participation[0] ? puja.participation[0].price : 0;
+    updateTotal();
+    
+    // Update total function
+    function updateTotal() {
+      document.getElementById("total-amount").innerText = total;
+      
+      // Enable/disable payment button
+      const name = document.getElementById("name").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+      const payBtn = document.getElementById("pay-btn");
+      
+      if (total > 0 && name && whatsapp.length >= 10) {
+        payBtn.disabled = false;
+        payBtn.innerHTML = `Proceed to Pay ₹${total}`;
+      } else {
+        payBtn.disabled = true;
+        payBtn.innerHTML = "Proceed to Payment";
+      }
+    }
+    
+    // Participation change event
+    document.addEventListener("change", function(e) {
+      if (e.target.name === "participation") {
+        // Reset total to new participation price
+        total = Number(e.target.value);
+        
+        // Add all active samagri
+        document.querySelectorAll(".samagri-card.active").forEach(card => {
+          const price = card.querySelector(".add-btn").getAttribute("data-price");
+          total += Number(price);
+        });
+        
+        updateTotal();
+      }
+    });
+    
+    // Samagri add/remove event
+    samagriBox.addEventListener("click", function(e) {
+      if (e.target.classList.contains("add-btn")) {
+        const card = e.target.closest(".samagri-card");
+        const price = e.target.getAttribute("data-price");
+        
+        if (card.classList.contains("active")) {
+          // Remove
+          card.classList.remove("active");
+          e.target.textContent = "+ Add";
+          e.target.style.background = "#f04e23";
+          total -= Number(price);
+        } else {
+          // Add
+          card.classList.add("active");
+          e.target.textContent = "✓ Added";
+          e.target.style.background = "#2e7d32";
+          total += Number(price);
+        }
+        
+        updateTotal();
+      }
+    });
+    
+    // Form input events
+    document.getElementById("name").addEventListener("input", updateTotal);
+    document.getElementById("whatsapp").addEventListener("input", updateTotal);
+    
+    // Payment button click - SIMPLE VERSION FOR NOW
+    document.getElementById("pay-btn").addEventListener("click", function() {
+      if (this.disabled) return;
+      
+      const name = document.getElementById("name").value;
+      const whatsapp = document.getElementById("whatsapp").value;
+      
+      alert(`Booking Confirmed!\n\nName: ${name}\nWhatsApp: ${whatsapp}\nPuja: ${puja.name}\nAmount: ₹${total}\n\nWe will contact you soon with payment details.`);
+      
+      // In production, add Razorpay code here
+      /*
+      const options = {
+        key: "rzp_live_S3js86kfNqWww3",
+        amount: total * 100,
+        currency: "INR",
+        name: "Sanatan Jyotish",
+        description: puja.name,
+        handler: function(response) {
+          alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+        }
+      };
+      const rzp = new Razorpay(options);
+      rzp.open();
+      */
+    });
+    
+    // Update total on page load
+    updateTotal();
+  });
+  </script>
+
+  <!-- Main script -->
+  <script src="../js/script.js"></script>
+  
+  <!-- Image error handling -->
+  <script>
+    // Handle image loading errors
+    document.getElementById("puja-image").onerror = function() {
+      this.src = "https://via.placeholder.com/400x300/FFCC80/5D4037?text=Puja+Image";
+      this.alt = "Puja Image - Coming Soon";
+      this.style.objectFit = "contain";
+      this.style.background = "#fff8e1";
+      this.style.padding = "20px";
+    };
+  </script>
+</body>
+</html>

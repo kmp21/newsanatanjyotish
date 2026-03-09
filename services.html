@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritual Astrology - Services</title>
+    <meta name="description" content="Book astrology consultations and Puja services. Premium spiritual guidance.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><img src="images/logo.png" alt="Spiritual Astrology Logo"></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="lang-toggle">हिंदी</button>
+        </nav>
+    </header>
+    <main>
+        <section class="services">
+            <h1 id="services-title">Our Services</h1>
+            <div class="grid">
+                <div class="card">
+                    <h3>Astrology Reading</h3>
+                    <p id="service-desc1">Detailed horoscope analysis for life guidance.</p>
+                    <form class="booking-form" onsubmit="handleBooking(event, 'Astrology Reading')">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="date" required>
+                        <button type="submit" class="btn">Book via WhatsApp</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Puja Booking</h3>
+                    <p id="service-desc2">Arrange personalized Puja ceremonies.</p>
+                    <form class="booking-form" onsubmit="handleBooking(event, 'Puja Booking')">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="date" required>
+                        <button type="submit" class="btn">Book via WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Spiritual Astrology. All rights reserved.</p>
+        <a href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%2C%20I%20am%20interested%20in%20your%20services." target="_blank">Contact via WhatsApp</a>
+    </footer>
+</body>
+</html>
